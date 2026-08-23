@@ -1,0 +1,25 @@
+PROMPTSHIELD TEXT CLASSIFIER METRICS
+============================================================
+
+Test Loss: 0.000011
+Test Accuracy: 1.000000
+Test Accuracy Percentage: 100.00%
+
+Classification Report:
+
+              precision    recall  f1-score   support
+
+     API_KEY       1.00      1.00      1.00       500
+     AWS_KEY       1.00      1.00      1.00       500
+BANK_ACCOUNT       1.00      1.00      1.00       500
+ CREDIT_CARD       1.00      1.00      1.00       500
+       EMAIL       1.00      1.00      1.00       499
+    PASSWORD       1.00      1.00      1.00       500
+ PERSONAL_ID       1.00      1.00      1.00       500
+       PHONE       1.00      1.00      1.00       500
+        SAFE       1.00      1.00      1.00        60
+SECRET_TOKEN       1.00      1.00      1.00       500
+
+    accuracy                           1.00      4559
+   macro avg       1.00      1.00      1.00      4559
+weighted avg       1.00      1.00      1.00      4559

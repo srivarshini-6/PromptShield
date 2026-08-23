@@ -1,0 +1,87 @@
+<app-dashboard-shell>
+  <app-system-status-bar section="PROTECTED DOMAINS"></app-system-status-bar>
+
+  <div class="domains">
+
+    <div class="domains__header">
+      <div class="domains__header-text">
+        <h1 class="domains__title">
+          <span class="domains__title-icon">◈</span> PROTECTED DOMAINS
+        </h1>
+        <p class="domains__subtitle">
+          Destinations monitored and protected by PromptShield
+        </p>
+      </div>
+      <app-retro-button variant="primary" (pressed)="showAddModal = true">+ ADD DOMAIN</app-retro-button>
+    </div>
+
+    <!-- DESTINATION STATUS SUMMARY -->
+    <app-hud-box title="DESTINATION STATUS" deco=">>> &#10022;" class="domains__grid-item domains__grid-item--full">
+      <div class="dest-summary">
+        <app-stat-display label="PROTECTION ACTIVE" [value]="activeCount" color="var(--ps-cyan)"></app-stat-display>
+        <app-stat-display label="MONITORING" [value]="monitoringCount" color="var(--ps-yellow)"></app-stat-display>
+        <app-stat-display label="UNPROTECTED" [value]="unprotectedCount" color="var(--ps-red)"></app-stat-display>
+      </div>
+    </app-hud-box>
+
+    <!-- FILTERS -->
+    <app-hud-box title="DESTINATION FILTER" deco="" class="domains__grid-item domains__grid-item--full domains__filter-box">
+      <app-retro-tabs
+        [options]="filterOptions"
+        [selected]="activeFilter"
+        [row]="true"
+        (selectedChange)="activeFilter = $any($event)"
+      ></app-retro-tabs>
+    </app-hud-box>
+
+    <!-- DOMAIN GRID -->
+    <app-domain-card
+      *ngFor="let domain of filteredDomains"
+      [domain]="domain"
+      class="domains__grid-item domains__grid-item--half"
+      (selected)="openDetails(domain)"
+    ></app-domain-card>
+
+    <!-- ABOUT PROTECTION ACTIVE -->
+    <app-hud-box title="ABOUT PROTECTION ACTIVE" deco=">>> &#10022;" class="domains__grid-item domains__grid-item--full">
+      <p class="about-text">
+        "Protection Active" means PromptShield is actively monitoring and enforcing policies for that destination.
+        It does <strong>NOT</strong> mean all data has already been masked &mdash; it means every request to this
+        destination is inspected before transmission.
+      </p>
+
+      <div class="about-flow">
+        <span class="about-flow__step">USER REQUEST</span>
+        <span class="about-flow__arrow">&darr;</span>
+        <span class="about-flow__step">DESTINATION DETECTED</span>
+        <span class="about-flow__arrow">&darr;</span>
+        <span class="about-flow__step">CONTENT INSPECTED</span>
+        <span class="about-flow__arrow">&darr;</span>
+        <span class="about-flow__step">THREAT DETECTED?</span>
+        <span class="about-flow__arrow">&darr;</span>
+        <span class="about-flow__step">POLICY APPLIED</span>
+        <span class="about-flow__arrow">&darr;</span>
+        <span class="about-flow__step about-flow__step--final">ALLOW / MASK / BLOCK</span>
+      </div>
+
+      <p class="about-footnote">
+        <span class="about-footnote__cursor">&gt;</span> PROTECTION ACTIVE = ACTIVE INSPECTION + POLICY ENFORCEMENT
+        &mdash; not automatic masking of all data.
+      </p>
+    </app-hud-box>
+
+  </div>
+
+  <app-domain-details-modal
+    *ngIf="detailDomain"
+    [domain]="detailDomain"
+    (close)="detailDomain = null"
+  ></app-domain-details-modal>
+
+  <app-add-domain-modal
+    *ngIf="showAddModal"
+    (close)="showAddModal = false"
+    (add_)="onDomainAdded($event)"
+  ></app-add-domain-modal>
+
+</app-dashboard-shell>

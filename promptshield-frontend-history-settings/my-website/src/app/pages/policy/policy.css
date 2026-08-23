@@ -1,0 +1,113 @@
+.policy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.policy__header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.policy__header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.policy__title {
+  font-family: var(--ps-font-head);
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  color: var(--ps-white);
+  text-shadow: 0 0 10px var(--ps-glow), 0 0 20px var(--ps-glow);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.policy__title-icon {
+  color: var(--ps-cyan);
+}
+
+.policy__subtitle {
+  font-family: var(--ps-font-mono);
+  font-size: 1rem;
+  color: var(--ps-dim);
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.policy__grid-item--full {
+  grid-column: 1 / -1;
+}
+
+.policy__grid-item--half {
+  grid-column: span 1;
+}
+
+/* POLICY STATUS SUMMARY BOX */
+.policy-status {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.policy-status__count {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.policy-status__count-value {
+  font-family: var(--ps-font-head);
+  font-size: 2rem;
+  color: var(--ps-cyan);
+  text-shadow: 0 0 10px var(--ps-glow), 0 0 22px var(--ps-glow);
+}
+
+.policy-status__count-label {
+  font-family: var(--ps-font-head);
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  color: var(--ps-white);
+}
+
+.policy-status__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0, 195, 255, 0.18);
+}
+
+.policy-status__row {
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 195, 255, 0.16);
+  border-radius: 3px;
+  background: rgba(0, 195, 255, 0.03);
+}
+
+@media (max-width: 900px) {
+  .policy {
+    grid-template-columns: 1fr;
+  }
+  .policy__grid-item--half {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .policy__title { font-size: 1rem; }
+  .policy__subtitle { font-size: 0.85rem; }
+  .policy-status__list {
+    grid-template-columns: 1fr;
+  }
+  .policy-status__count-value { font-size: 1.5rem; }
+}

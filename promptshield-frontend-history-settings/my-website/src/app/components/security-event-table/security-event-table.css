@@ -1,0 +1,83 @@
+.event-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(0, 195, 255, 0.25);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.event-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ps-font-mono);
+  font-size: 1rem;
+  min-width: 720px;
+}
+
+.event-table thead th {
+  text-align: left;
+  font-family: var(--ps-font-head);
+  font-size: 0.55rem;
+  letter-spacing: 1px;
+  color: var(--ps-cyan);
+  text-shadow: 0 0 6px var(--ps-glow);
+  padding: 12px 14px;
+  border-bottom: 2px solid rgba(0, 195, 255, 0.4);
+  background: rgba(0, 195, 255, 0.06);
+  white-space: nowrap;
+}
+
+.event-table tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(0, 195, 255, 0.12);
+  color: var(--ps-white);
+  white-space: nowrap;
+}
+
+.event-table tbody tr:hover {
+  background: rgba(0, 195, 255, 0.06);
+}
+
+.cell-time {
+  color: var(--ps-dim);
+}
+
+.cell-dest {
+  color: var(--ps-cyan);
+}
+
+.cell-policy {
+  color: var(--ps-dim);
+}
+
+.cell-empty {
+  text-align: center;
+  color: var(--ps-dim);
+  padding: 24px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-family: var(--ps-font-head);
+  font-size: 0.5rem;
+  letter-spacing: 1px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  text-shadow: 0 0 6px currentColor;
+}
+
+/* Risk levels */
+.badge--critical { color: var(--ps-red); background: rgba(255, 59, 78, 0.1); }
+.badge--high { color: var(--ps-orange); background: rgba(255, 157, 46, 0.1); }
+.badge--medium { color: var(--ps-yellow); background: rgba(255, 216, 61, 0.1); }
+.badge--low { color: var(--ps-green); background: rgba(51, 255, 140, 0.1); }
+
+/* Actions */
+.badge--action-block { color: var(--ps-red); background: rgba(255, 59, 78, 0.1); }
+.badge--action-mask { color: var(--ps-cyan); background: rgba(0, 229, 255, 0.1); }
+.badge--action-allow { color: var(--ps-green); background: rgba(51, 255, 140, 0.1); }
+.badge--action-warn { color: var(--ps-yellow); background: rgba(255, 216, 61, 0.1); }
+
+@media (max-width: 600px) {
+  .event-table { font-size: 0.85rem; }
+  .event-table thead th, .event-table tbody td { padding: 8px 10px; }
+}

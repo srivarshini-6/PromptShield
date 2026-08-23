@@ -1,0 +1,22 @@
+<nav class="top-nav">
+  <div class="top-nav__row top-nav__row--brand">
+    <a class="top-nav__logo" routerLink="/overview">
+      <span class="top-nav__logo-icon">◈</span> PROMPTSHIELD
+    </a>
+    <app-status-indicator [label]="statusLabel" tone="online"></app-status-indicator>
+  </div>
+
+  <div class="top-nav__row top-nav__row--links">
+    <ul class="top-nav__list">
+      <li *ngFor="let item of navItems" class="top-nav__item">
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          class="top-nav__link"
+        >
+          <span class="top-nav__cursor">&gt;</span>{{ item.label }}
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>

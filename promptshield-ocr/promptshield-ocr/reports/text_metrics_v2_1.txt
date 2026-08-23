@@ -1,0 +1,42 @@
+PROMPTSHIELD TEXT CLASSIFIER V2.1
+==============================================================================
+
+Dataset: E:\promptshield-ocr\data\processed\hybrid_text_dataset.csv
+Total samples: 22794
+Training samples: 15605
+Validation samples: 3315
+Test samples: 3874
+Number of classes: 10
+Vocabulary size: 18990
+Maximum tokens: 30000
+Sequence length: 160
+Embedding dimension: 192
+Batch size: 64
+Requested epochs: 25
+Completed epochs: 6
+Initial learning rate: 0.0002
+Best validation accuracy: 0.697436
+Test loss: 1.788260
+Test accuracy: 0.719670
+Test accuracy percentage: 71.97%
+Exact train/test overlap: 0
+Normalized train/test overlap: 0
+
+CLASSIFICATION REPORT
+------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+     API_KEY     1.0000    1.0000    1.0000       993
+     AWS_KEY     0.0000    0.0000    0.0000         0
+BANK_ACCOUNT     0.0000    0.0000    0.0000       471
+ CREDIT_CARD     0.0000    0.0000    0.0000         0
+       EMAIL     1.0000    0.5083    0.6740       966
+    PASSWORD     0.4472    1.0000    0.6180       381
+ PERSONAL_ID     0.7318    1.0000    0.8451       382
+       PHONE     0.5148    0.7823    0.6210       643
+        SAFE     0.9744    1.0000    0.9870        38
+SECRET_TOKEN     0.0000    0.0000    0.0000         0
+
+    accuracy                         0.7197      3874
+   macro avg     0.4668    0.5291    0.4745      3874
+weighted avg     0.7168    0.7197    0.6813      3874

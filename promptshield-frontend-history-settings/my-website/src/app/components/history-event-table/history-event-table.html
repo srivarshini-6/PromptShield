@@ -1,0 +1,38 @@
+<div class="hist-table-wrap">
+  <table class="hist-table">
+    <thead>
+      <tr>
+        <th>EVENT ID</th>
+        <th>DATE / TIME</th>
+        <th>DESTINATION</th>
+        <th>DEST TYPE</th>
+        <th>THREAT TYPE</th>
+        <th>RISK</th>
+        <th>SCORE</th>
+        <th>ACTION</th>
+        <th>POLICY</th>
+        <th>AUTO</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let event of events" (click)="rowSelected.emit(event)" class="hist-table__row">
+        <td class="cell-id">{{ event.eventId }}</td>
+        <td class="cell-time">
+          <span class="cell-time__date">{{ event.date }}</span>
+          <span class="cell-time__clock">{{ event.time }}</span>
+        </td>
+        <td class="cell-dest">{{ event.destination }}</td>
+        <td><app-destination-type-badge [type]="event.destinationType"></app-destination-type-badge></td>
+        <td class="cell-threat">{{ event.threatType }}</td>
+        <td><app-risk-badge [risk]="event.risk"></app-risk-badge></td>
+        <td><app-score-meter [score]="event.score"></app-score-meter></td>
+        <td><app-action-badge [action]="event.action"></app-action-badge></td>
+        <td class="cell-policy">{{ event.policy }}</td>
+        <td class="cell-auto" [class.cell-auto--on]="event.auto === 'TRIGGERED'">{{ event.auto }}</td>
+      </tr>
+      <tr *ngIf="!events.length">
+        <td colspan="10" class="cell-empty">&gt; NO EVENTS MATCH CURRENT FILTERS</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

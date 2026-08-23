@@ -1,0 +1,186 @@
+<app-dashboard-shell>
+  <div class="overview">
+
+    <div class="overview__intro">
+      <span class="overview__intro-cursor">&gt;</span>
+      <span class="overview__intro-text">SECURITY COMMAND CENTER — SESSION ACTIVE</span>
+      <span class="ps-cursor">&nbsp;</span>
+    </div>
+
+    <!-- BOX 1: SYSTEM OVERVIEW -->
+    <app-hud-box title="SYSTEM OVERVIEW" class="overview__grid-item overview__grid-item--full">
+      <div class="stat-row">
+        <app-stat-display label="TOTAL HISTORY" [value]="stats.totalHistory" color="var(--ps-cyan)"></app-stat-display>
+        <span class="stat-divider"></span>
+        <app-stat-display label="THREATS DETECTED" [value]="stats.threatsDetected" color="var(--ps-orange)"></app-stat-display>
+        <span class="stat-divider"></span>
+        <app-stat-display label="THREATS BLOCKED" [value]="stats.threatsBlocked" color="var(--ps-red)"></app-stat-display>
+        <span class="stat-divider"></span>
+        <app-stat-display label="DATA MASKED" [value]="stats.dataMasked" color="var(--ps-blue)"></app-stat-display>
+        <span class="stat-divider"></span>
+        <app-stat-display label="REQUESTS ALLOWED" [value]="stats.requestsAllowed" color="var(--ps-green)"></app-stat-display>
+      </div>
+    </app-hud-box>
+
+    <!-- BOX 2 + 3: RISK LEVEL DISTRIBUTION / ACTION DISTRIBUTION -->
+    <app-hud-box title="RISK LEVEL DISTRIBUTION" class="overview__grid-item overview__grid-item--half">
+      <app-risk-chart
+        [critical]="risk.critical"
+        [high]="risk.high"
+        [medium]="risk.medium"
+        [low]="risk.low"
+      ></app-risk-chart>
+    </app-hud-box>
+
+    <app-hud-box title="ACTION DISTRIBUTION" class="overview__grid-item overview__grid-item--half">
+      <app-action-chart
+        [allowed]="actions.allowed"
+        [blocked]="actions.blocked"
+        [masked]="actions.masked"
+        [warned]="actions.warned"
+      ></app-action-chart>
+    </app-hud-box>
+
+    <!-- BOX 4: DEFENSE STATUS -->
+    <app-hud-box title="DEFENSE STATUS" class="overview__grid-item overview__grid-item--full">
+      <div class="defense-grid">
+        <app-progress-bar label="PROTECTION RATE" [percent]="defense.protectionRate" variant="protect"></app-progress-bar>
+        <app-progress-bar label="BLOCK RATE" [percent]="defense.blockRate" variant="threat"></app-progress-bar>
+        <app-progress-bar label="MASK RATE" [percent]="defense.maskRate" variant="protect"></app-progress-bar>
+        <app-progress-bar label="THREAT RATIO" [percent]="defense.threatRatio" variant="threat"></app-progress-bar>
+      </div>
+    </app-hud-box>
+
+    <!-- BOX: LIVE SECURITY CHECK -->
+<app-hud-box
+  title="LIVE SECURITY CHECK"
+  deco=">>> ✦"
+  class="overview__grid-item overview__grid-item--full"
+>
+  <div class="live-check">
+
+    <div class="live-check__field">
+      <label for="securityText">MESSAGE / PROMPT</label>
+<textarea
+  [(ngModel)]="securityText"
+  (input)="maskSensitiveText()"
+  placeholder="Type or paste the message you want SentinelEdge to analyze..."
+></textarea>
+    </div>
+
+    <div class="live-check__options">
+
+      <div class="live-check__field">
+        <label for="destinationDomain">DESTINATION DOMAIN</label>
+
+        <input
+          id="destinationDomain"
+          type="text"
+          [(ngModel)]="destinationDomain"
+          placeholder="example: chat.openai.com"
+        />
+      </div>
+
+      <div class="live-check__field">
+        <label for="destinationType">DESTINATION TYPE</label>
+
+        <select
+          id="destinationType"
+          [(ngModel)]="destinationType"
+        >
+          <option value="external_ai">EXTERNAL AI</option>
+          <option value="website">WEBSITE</option>
+          <option value="email">EMAIL</option>
+          <option value="github">GITHUB</option>
+          <option value="unknown">UNKNOWN</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="security-check-btn"
+      (click)="sendSecurityCheck()"
+      [disabled]="isChecking || !securityText.trim()"
+    >
+      {{ isChecking ? 'ANALYZING...' : '> ANALYZE & SEND' }}
+    </button>
+
+    <div
+      class="security-result"
+      *ngIf="securityCheckResult"
+    >
+      <div class="security-result__header">
+        SECURITY ANALYSIS RESULT
+      </div>
+
+      <div class="security-result__grid">
+
+        <div class="result-item">
+          <span>RISK LEVEL</span>
+          <strong>{{ securityCheckResult.risk || 'UNKNOWN' }}</strong>
+        </div>
+
+        <div class="result-item">
+          <span>ACTION</span>
+          <strong>{{ securityCheckResult.action || 'UNKNOWN' }}</strong>
+        </div>
+
+        <div class="result-item">
+          <span>POLICY</span>
+          <strong>{{ securityCheckResult.policy || 'N/A' }}</strong>
+        </div>
+
+      </div>
+
+      <div
+        class="security-result__details"
+        *ngIf="securityCheckResult.message"
+      >
+        {{ securityCheckResult.message }}
+      </div>
+
+    </div>
+
+    <div
+      class="security-error"
+      *ngIf="securityCheckError"
+    >
+      {{ securityCheckError }}
+    </div>
+
+  </div>
+</app-hud-box>
+
+    <!-- BOX: VIASOCKET AUTOMATION LOG -->
+     
+    <app-hud-box title="VIASOCKET AUTOMATION LOG" deco=">>> ✦" class="overview__grid-item overview__grid-item--full">
+      <div hud-actions class="webhook-actions">
+        <app-status-indicator [label]="isConnected ? 'CONNECTED' : 'OFFLINE'" [tone]="isConnected ? 'online' : 'offline'"></app-status-indicator>
+        <button type="button" class="sim-trigger-btn" (click)="simulateTrigger()">
+
+          &gt; SIMULATE TRIGGER
+        </button>
+      </div>
+
+      <app-webhook-flow [steps]="flowSteps"></app-webhook-flow>
+
+      <div class="webhook-table-spacer">
+        <app-webhook-log [events]="webhookEvents"></app-webhook-log>
+      </div>
+
+      <p class="webhook-note">
+        &gt; All webhook payloads contain privacy-safe metadata only. No raw data, credentials, or personal information is transmitted.
+      </p>
+    </app-hud-box>
+
+    <!-- BOX 5: RECENT SECURITY EVENTS -->
+    <app-hud-box title="RECENT SECURITY EVENTS" deco=">>> ✦" class="overview__grid-item overview__grid-item--full" [flush]="true">
+      <div class="hud-box-padded">
+        <app-security-event-table [events]="events"></app-security-event-table>
+      </div>
+    </app-hud-box>
+
+  </div>
+</app-dashboard-shell>

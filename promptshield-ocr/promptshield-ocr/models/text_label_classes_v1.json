@@ -1,0 +1,12 @@
+[
+    "API_KEY",
+    "AWS_KEY",
+    "BANK_ACCOUNT",
+    "CREDIT_CARD",
+    "EMAIL",
+    "PASSWORD",
+    "PERSONAL_ID",
+    "PHONE",
+    "SAFE",
+    "SECRET_TOKEN"
+]

@@ -1,0 +1,22 @@
+PROMPTSHIELD TEXT MODEL V2 DATASET SUMMARY
+========================================================================
+
+Dataset path: E:\promptshield-ocr\data\processed\hybrid_text_dataset.csv
+Rows before cleaning: 22794
+Rows after cleaning: 22794
+Exact duplicates removed: 0
+Number of classes: 10
+Unique normalized groups: 3348
+
+CLASS DISTRIBUTION
+----------------------------------------
+CREDIT_CARD: 2500
+BANK_ACCOUNT: 2500
+PASSWORD: 2500
+SECRET_TOKEN: 2500
+PERSONAL_ID: 2500
+API_KEY: 2500
+AWS_KEY: 2500
+PHONE: 2500
+EMAIL: 2494
+SAFE: 300

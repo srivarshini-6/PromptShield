@@ -1,0 +1,58 @@
+<app-dashboard-shell>
+  <div class="policy">
+
+    <div class="policy__header">
+      <div class="policy__header-text">
+        <h1 class="policy__title">
+          <span class="policy__title-icon">◈</span> SECURITY POLICIES
+        </h1>
+        <p class="policy__subtitle">
+          Configure and manage data loss prevention rules and enforcement actions
+        </p>
+      </div>
+      <app-status-indicator label="4/4 ACTIVE" tone="active"></app-status-indicator>
+    </div>
+
+    <!-- POLICY STATUS SUMMARY -->
+    <app-hud-box title="POLICY STATUS" deco=">>> &#10022;" class="policy__grid-item policy__grid-item--full">
+      <div class="policy-status">
+        <div class="policy-status__count">
+          <span class="policy-status__count-value">4 / 4</span>
+          <span class="policy-status__count-label">ACTIVE</span>
+        </div>
+
+        <app-progress-bar label="TOTAL ACTIVE POLICIES" [percent]="100" variant="protect"></app-progress-bar>
+
+        <div class="policy-status__list">
+          <div class="policy-status__row" *ngFor="let p of policies">
+            <app-status-indicator [label]="p.title + ' \u2014 ACTIVE'" tone="active"></app-status-indicator>
+          </div>
+        </div>
+      </div>
+    </app-hud-box>
+
+    <!-- POLICY CARDS -->
+    <app-policy-card
+      *ngFor="let p of policies"
+      [policy]="p"
+      class="policy__grid-item policy__grid-item--half"
+      (details)="openDetails(p)"
+      (configure)="openConfigure(p)"
+    ></app-policy-card>
+
+  </div>
+
+  <app-policy-detail-modal
+    *ngIf="detailPolicy"
+    [policy]="detailPolicy"
+    (close)="detailPolicy = null"
+  ></app-policy-detail-modal>
+
+  <app-policy-configure-modal
+    *ngIf="configurePolicy"
+    [policy]="configurePolicy"
+    (close)="configurePolicy = null"
+    (save_)="onSaved($event)"
+  ></app-policy-configure-modal>
+
+</app-dashboard-shell>

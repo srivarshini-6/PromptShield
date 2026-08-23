@@ -1,0 +1,19 @@
+PromptShield Text Classification Report
+Test Accuracy: 100.00%
+
+              precision    recall  f1-score   support
+
+     API_KEY     1.0000    1.0000    1.0000       500
+     AWS_KEY     1.0000    1.0000    1.0000       500
+BANK_ACCOUNT     1.0000    1.0000    1.0000       500
+ CREDIT_CARD     1.0000    1.0000    1.0000       500
+       EMAIL     1.0000    1.0000    1.0000       500
+    PASSWORD     1.0000    1.0000    1.0000       500
+ PERSONAL_ID     1.0000    1.0000    1.0000       500
+       PHONE     1.0000    1.0000    1.0000       500
+        SAFE     1.0000    1.0000    1.0000       500
+SECRET_TOKEN     1.0000    1.0000    1.0000       500
+
+    accuracy                         1.0000      5000
+   macro avg     1.0000    1.0000    1.0000      5000
+weighted avg     1.0000    1.0000    1.0000      5000

@@ -1,0 +1,46 @@
+<app-cyberspace-grid></app-cyberspace-grid>
+<div class="glass-frame">
+  <div class="transparent-half"></div>
+  <div class="glass-half">
+    <div class="glass-half-content">
+      <h1 class="welcome-text">WELCOME</h1>
+
+      <form class="login-form" (submit)="onLogin($event)">
+        <!-- Email Input Group -->
+        <div class="input-group">
+          <span class="input-label">Email Id</span>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <input type="email" placeholder="enter email..." class="form-input">
+          </div>
+        </div>
+
+        <!-- Password Input Group -->
+        <div class="input-group">
+          <span class="input-label">Password</span>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <input type="password" placeholder="enter password..." class="form-input">
+          </div>
+        </div>
+
+        <div class="forgot-link-container">
+          <a href="#" class="forgot-link">Forgot your password?</a>
+        </div>
+
+        <!-- Gaming Style Login Button -->
+        <button type="submit" class="gaming-btn">
+          <span class="sparkle sparkle-bl"></span>
+          <span class="sparkle sparkle-tr"></span>
+          LOGIN
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

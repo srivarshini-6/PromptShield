@@ -1,0 +1,454 @@
+<app-dashboard-shell>
+  <div class="analytics">
+
+    <!-- ========================================================= -->
+    <!-- HEADER -->
+    <!-- ========================================================= -->
+
+    <div class="analytics__header">
+      <h1 class="analytics__title">
+        <span class="analytics__title-icon">◈</span>
+        SECURITY ANALYTICS
+      </h1>
+
+      <p class="analytics__subtitle">
+        Deep intelligence into security patterns, threats, and protection effectiveness
+      </p>
+
+      <app-status-indicator
+        label="ANALYSIS MODE ACTIVE"
+        tone="active"
+      ></app-status-indicator>
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- BOX 1: SECURITY INTELLIGENCE -->
+    <!-- ========================================================= -->
+
+    <app-hud-box
+      title="SECURITY INTELLIGENCE"
+      class="analytics__grid-item analytics__grid-item--full"
+    >
+      <div class="metric-row">
+
+        <app-metric-display
+          label="PROTECTION RATE"
+          [value]="intelligence.protectionRate + '%'"
+          [note]="intelligence.protectionRateNote"
+          color="var(--ps-cyan)"
+        ></app-metric-display>
+
+        <span class="metric-divider"></span>
+
+        <app-metric-display
+          label="MOST COMMON THREAT"
+          [value]="intelligence.mostCommonThreat"
+          [note]="intelligence.mostCommonThreatCount + ' detections'"
+          color="var(--ps-orange)"
+          [compact]="true"
+        ></app-metric-display>
+
+        <span class="metric-divider"></span>
+
+        <app-metric-display
+          label="MOST TARGETED"
+          [value]="intelligence.mostTargeted"
+          [note]="intelligence.mostTargetedNote"
+          color="var(--ps-red)"
+          [compact]="true"
+        ></app-metric-display>
+
+        <span class="metric-divider"></span>
+
+        <app-metric-display
+          label="PEAK ACTIVITY HOUR"
+          [value]="intelligence.peakActivityHour"
+          [note]="intelligence.peakActivityNote"
+          color="var(--ps-green)"
+        ></app-metric-display>
+
+      </div>
+    </app-hud-box>
+
+
+    <!-- ========================================================= -->
+    <!-- BOX 2: LIVE SECURITY CHECK -->
+    <!-- ========================================================= -->
+
+    <app-hud-box
+      title="LIVE SECURITY CHECK"
+      deco=">>> ✦"
+      class="analytics__grid-item analytics__grid-item--full"
+    >
+      <div class="live-check">
+
+        <div class="live-check__field">
+          <label for="securityText">
+            MESSAGE / PROMPT
+          </label>
+
+          <textarea
+            id="securityText"
+            [(ngModel)]="securityText"
+            placeholder="Type or paste the message you want SentinelEdge to analyze..."
+          ></textarea>
+        </div>
+
+
+        <div class="live-check__options">
+
+          <div class="live-check__field">
+
+            <label for="destinationDomain">
+              DESTINATION DOMAIN
+            </label>
+
+            <input
+              id="destinationDomain"
+              type="text"
+              [(ngModel)]="destinationDomain"
+              placeholder="example: chat.openai.com"
+            />
+
+          </div>
+
+
+          <div class="live-check__field">
+
+            <label for="destinationType">
+              DESTINATION TYPE
+            </label>
+
+            <select
+              id="destinationType"
+              [(ngModel)]="destinationType"
+            >
+              <option value="external_ai">
+                EXTERNAL AI
+              </option>
+
+              <option value="website">
+                WEBSITE
+              </option>
+
+              <option value="email">
+                EMAIL
+              </option>
+
+              <option value="github">
+                GITHUB
+              </option>
+
+              <option value="unknown">
+                UNKNOWN
+              </option>
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="security-check-btn"
+          (click)="sendSecurityCheck()"
+          [disabled]="isChecking || !securityText.trim()"
+        >
+          {{ isChecking ? 'ANALYZING...' : '> ANALYZE & SEND' }}
+        </button>
+
+
+        <!-- SECURITY RESULT -->
+
+        <div
+          class="security-result"
+          *ngIf="securityCheckResult"
+        >
+
+          <div class="security-result__header">
+            SECURITY ANALYSIS RESULT
+          </div>
+
+
+          <div class="security-result__grid">
+
+            <div class="result-item">
+
+              <span>
+                RISK LEVEL
+              </span>
+
+              <strong>
+                {{ securityCheckResult.risk || 'UNKNOWN' }}
+              </strong>
+
+            </div>
+
+
+            <div class="result-item">
+
+              <span>
+                ACTION
+              </span>
+
+              <strong>
+                {{ securityCheckResult.action || 'UNKNOWN' }}
+              </strong>
+
+            </div>
+
+
+            <div class="result-item">
+
+              <span>
+                POLICY
+              </span>
+
+              <strong>
+                {{ securityCheckResult.policy || 'N/A' }}
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <div
+            class="security-result__details"
+            *ngIf="securityCheckResult.message"
+          >
+            {{ securityCheckResult.message }}
+          </div>
+
+        </div>
+
+
+        <!-- SECURITY ERROR -->
+
+        <div
+          class="security-error"
+          *ngIf="securityCheckError"
+        >
+          {{ securityCheckError }}
+        </div>
+
+      </div>
+    </app-hud-box>
+
+
+    <!-- ========================================================= -->
+    <!-- BOX 3: BROWSER EXTENSION EVENTS -->
+    <!-- ========================================================= -->
+
+    <app-hud-box
+      title="BROWSER EXTENSION EVENTS"
+      deco=">>> ✦"
+      class="analytics__grid-item analytics__grid-item--full"
+    >
+      <div class="extension-events">
+
+        <div
+          *ngIf="extensionEventLoading"
+          class="extension-events__status"
+        >
+          LOADING EXTENSION EVENTS...
+        </div>
+
+
+        <div
+          *ngIf="extensionEventError"
+          class="extension-events__error"
+        >
+          {{ extensionEventError }}
+        </div>
+
+
+        <div
+          *ngIf="
+            !extensionEventLoading &&
+            !extensionEventError &&
+            extensionEvents.length === 0
+          "
+          class="extension-events__status"
+        >
+          NO EXTENSION EVENTS YET
+        </div>
+
+
+        <div
+          *ngFor="let event of extensionEvents"
+          class="extension-event"
+        >
+
+          <div class="extension-event__top">
+
+            <span class="extension-event__destination">
+              {{ event.destination }}
+            </span>
+
+            <span class="extension-event__risk">
+              {{ event.risk }}
+            </span>
+
+            <span class="extension-event__action">
+              {{ event.action }}
+            </span>
+
+          </div>
+
+
+          <div class="extension-event__details">
+
+            <span
+              *ngFor="let detection of event.detections"
+              class="extension-event__detection"
+            >
+              {{ detection.type }}:
+              {{ detection.count }}
+            </span>
+
+          </div>
+
+
+          <div class="extension-event__privacy">
+            ✓ RAW SENSITIVE DATA NOT INCLUDED
+          </div>
+
+        </div>
+
+      </div>
+    </app-hud-box>
+
+
+    <!-- ========================================================= -->
+    <!-- BOX 4 + 5: THREAT TREND / ACTION TREND -->
+    <!-- ========================================================= -->
+
+    <app-hud-box
+      title="THREAT TREND — LAST 30 DAYS"
+      deco=""
+      class="analytics__grid-item analytics__grid-item--half"
+    >
+      <app-trend-chart
+        [series]="threatTrend.series"
+        [labels]="threatTrend.labels"
+      ></app-trend-chart>
+    </app-hud-box>
+
+
+    <app-hud-box
+      title="ACTION TREND — 30 DAYS"
+      deco=""
+      class="analytics__grid-item analytics__grid-item--half"
+    >
+      <app-trend-chart
+        [series]="actionTrend.series"
+        [labels]="actionTrend.labels"
+      ></app-trend-chart>
+    </app-hud-box>
+
+
+    <!-- ========================================================= -->
+    <!-- BOX 6: PEAK ACTIVITY HOURS -->
+    <!-- ========================================================= -->
+
+    <app-hud-box
+      title="PEAK ACTIVITY HOURS"
+      class="analytics__grid-item analytics__grid-item--full"
+    >
+      <app-activity-bar-chart
+        [items]="peakActivityHours"
+        [peakLabel]="peakActivityHourLabel"
+      ></app-activity-bar-chart>
+    </app-hud-box>
+
+
+    <!-- ========================================================= -->
+    <!-- BOX 7 + 8: THREAT TYPE / POLICY INCIDENTS -->
+    <!-- ========================================================= -->
+
+    <app-hud-box
+      title="THREAT TYPE DISTRIBUTION"
+      class="analytics__grid-item analytics__grid-item--half"
+    >
+      <app-bar-chart
+        [items]="threatTypeDistribution"
+        defaultColor="var(--ps-cyan)"
+      ></app-bar-chart>
+    </app-hud-box>
+
+
+    <app-hud-box
+      title="POLICY-WISE INCIDENTS"
+      class="analytics__grid-item analytics__grid-item--half"
+    >
+      <app-donut-chart
+        [segments]="policyIncidents"
+        centerValue="4"
+        centerLabel="POLICIES"
+      ></app-donut-chart>
+    </app-hud-box>
+
+
+    <!-- ========================================================= -->
+    <!-- BOX 9: TOP RISKY DESTINATIONS -->
+    <!-- ========================================================= -->
+
+    <app-hud-box
+      title="TOP RISKY DESTINATIONS"
+      class="analytics__grid-item analytics__grid-item--full"
+    >
+
+      <p class="analytics__note">
+        <span class="analytics__note-cursor">&gt;</span>
+        DESTINATION RISK ANALYSIS ACTIVE
+      </p>
+
+      <app-destination-leaderboard
+        [items]="topRiskyDestinations"
+      ></app-destination-leaderboard>
+
+    </app-hud-box>
+
+
+    <!-- ========================================================= -->
+    <!-- BOX 10 + 11: HIGH-RISK / RISK BREAKDOWN -->
+    <!-- ========================================================= -->
+
+    <app-hud-box
+      title="HIGH-RISK ACTIVITY TREND"
+      deco=""
+      class="analytics__grid-item analytics__grid-item--half"
+    >
+      <app-trend-chart
+        [series]="highRiskTrend.series"
+        [labels]="highRiskTrend.labels"
+      ></app-trend-chart>
+    </app-hud-box>
+
+
+    <app-hud-box
+      title="RISK BREAKDOWN"
+      class="analytics__grid-item analytics__grid-item--half"
+    >
+
+      <app-bar-chart
+        [items]="riskBreakdownItems"
+      ></app-bar-chart>
+
+      <div class="analytics__protection">
+
+        <app-progress-bar
+          label="PROTECTION RATE"
+          [percent]="riskBreakdown.protectionRate"
+          variant="protect"
+        ></app-progress-bar>
+
+      </div>
+
+    </app-hud-box>
+
+  </div>
+</app-dashboard-shell>

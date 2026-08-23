@@ -1,0 +1,67 @@
+<app-dashboard-shell>
+  <app-system-status-bar section="EVENT HISTORY"></app-system-status-bar>
+
+  <div class="history">
+
+    <div class="history__header">
+      <div class="history__header-text">
+        <h1 class="history__title">
+          <span class="history__title-icon">&#9670;</span> EVENT HISTORY
+        </h1>
+        <p class="history__subtitle">
+          Complete log of all security events processed by PromptShield
+        </p>
+        <p class="history__access">
+          <span class="history__access-cursor">&gt;</span> EVENT ARCHIVE ONLINE
+        </p>
+      </div>
+    </div>
+
+    <!-- FILTER SYSTEM -->
+    <app-hud-box title="EVENT FILTER SYSTEM" deco=">>> &#10022;" class="history__box">
+      <app-history-filters
+        [filters]="filters"
+        [matchCount]="filteredEvents.length"
+        (filtersChange)="onFiltersChange($event)"
+        (reset)="resetFilters()"
+      ></app-history-filters>
+    </app-hud-box>
+
+    <!-- SECURITY EVENT LOG -->
+    <app-hud-box title="SECURITY EVENT LOG" deco=">>> &#10022;" class="history__box">
+      <span hud-actions class="history__log-count">{{ allEvents.length }} EVENTS IN ARCHIVE</span>
+
+      <app-history-event-table
+        [events]="pagedEvents"
+        (rowSelected)="openDetails($event)"
+      ></app-history-event-table>
+
+      <app-history-pagination
+        [currentPage]="effectiveCurrentPage"
+        [totalPages]="effectiveTotalPages"
+        [totalItems]="allEvents.length"
+        (pageChange)="onPageChange($event)"
+      ></app-history-pagination>
+    </app-hud-box>
+
+    <!-- PRIVACY NOTICE -->
+    <app-hud-box title="PRIVACY-SAFE EVENT LOG" deco=">>> &#10022;" class="history__box">
+      <p class="history__privacy-text">
+        PromptShield records security event metadata for analysis and auditing. No raw prompts, passwords,
+        API keys, personal information, source code, or confidential content is stored in the event history.
+      </p>
+      <app-webhook-flow [steps]="['DETECTED', 'CLASSIFIED', 'ACTION LOGGED', 'SENSITIVE CONTENT DISCARDED']"></app-webhook-flow>
+      <p class="history__privacy-footnote">
+        <span class="history__privacy-cursor">&gt;</span> NO RAW SENSITIVE CONTENT STORED
+      </p>
+    </app-hud-box>
+
+  </div>
+
+  <app-event-details-modal
+    *ngIf="selectedEvent"
+    [event]="selectedEvent"
+    (close)="closeDetails()"
+  ></app-event-details-modal>
+
+</app-dashboard-shell>

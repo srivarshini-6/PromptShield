@@ -1,0 +1,528 @@
+.reports {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.reports__header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.reports__title {
+  font-family: var(--ps-font-head);
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  color: var(--ps-white);
+  text-shadow: 0 0 10px var(--ps-glow), 0 0 20px var(--ps-glow);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reports__title-icon {
+  color: var(--ps-cyan);
+}
+
+.reports__subtitle {
+  font-family: var(--ps-font-mono);
+  font-size: 1rem;
+  color: var(--ps-dim);
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.reports__ready {
+  font-family: var(--ps-font-head);
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  color: var(--ps-cyan);
+  text-shadow: 0 0 6px var(--ps-glow);
+  margin: 0;
+}
+.reports__ready-cursor {
+  margin-right: 4px;
+}
+
+.reports__grid-item--full {
+  grid-column: 1 / -1;
+}
+
+.reports__grid-item--half {
+  grid-column: span 1;
+}
+
+/* REPORT HEADER BOX */
+.report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.report-header__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-header__row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.report-header__label {
+  font-family: var(--ps-font-head);
+  font-size: 0.58rem;
+  letter-spacing: 1px;
+  color: var(--ps-dim);
+  min-width: 110px;
+}
+
+.report-header__value {
+  font-family: var(--ps-font-head);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: var(--ps-white);
+}
+
+.report-header__classification {
+  font-family: var(--ps-font-head);
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  color: var(--ps-yellow);
+  border: 1px solid var(--ps-yellow);
+  padding: 4px 8px;
+  border-radius: 3px;
+  text-shadow: 0 0 6px var(--ps-yellow);
+  box-shadow: 0 0 8px rgba(255, 216, 61, 0.2);
+}
+
+.report-header__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* PRIVACY NOTICE */
+.privacy-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid rgba(255, 216, 61, 0.4);
+  background: rgba(255, 216, 61, 0.04);
+  border-radius: var(--ps-radius);
+  padding: 16px 20px;
+}
+.privacy-notice__icon {
+  color: var(--ps-yellow);
+  font-size: 1.2rem;
+  text-shadow: 0 0 8px var(--ps-yellow);
+  flex-shrink: 0;
+}
+.privacy-notice__text {
+  font-family: var(--ps-font-mono);
+  font-size: 0.95rem;
+  color: var(--ps-white);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* SECURITY EVENT SUMMARY */
+.metric-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reports__protection {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 195, 255, 0.18);
+}
+
+@media (max-width: 900px) {
+  .reports {
+    grid-template-columns: 1fr;
+  }
+  .reports__grid-item--half {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .reports__title { font-size: 1rem; }
+  .reports__subtitle { font-size: 0.85rem; }
+  .report-header__actions { width: 100%; }
+  .report-header__actions app-retro-button { flex: 1; }
+}
+/* ==========================================================
+   PROFESSIONAL PDF / PRINT REPORT
+   ========================================================== */
+
+/* =========================================================
+   PROFESSIONAL BLACK & WHITE REPORT
+   ========================================================= */
+
+@media print {
+
+  @page {
+    size: A4 portrait;
+    margin: 18mm;
+  }
+
+  /* =======================================================
+     GLOBAL PRINT RESET
+     ======================================================= */
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 12pt !important;
+    line-height: 1.45 !important;
+  }
+
+  body * {
+    color: #000000 !important;
+    background: #ffffff !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+
+  /* =======================================================
+     HIDE APPLICATION UI
+     ======================================================= */
+
+  app-system-status-bar,
+  .reports__header,
+  .report-header__actions,
+  app-report-config,
+  .reports__ready {
+    display: none !important;
+  }
+
+  /* Hide dashboard navigation if it is rendered by shell */
+  app-dashboard-shell nav,
+  app-dashboard-shell header,
+  app-dashboard-shell .dashboard-nav,
+  app-dashboard-shell .dashboard-shell__nav,
+  app-dashboard-shell .sidebar,
+  app-dashboard-shell .topbar {
+    display: none !important;
+  }
+
+  /* =======================================================
+     MAIN REPORT CONTAINER
+     ======================================================= */
+
+  .reports {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Times New Roman", Times, serif !important;
+  }
+
+  /* =======================================================
+     REPORT GRID
+     ======================================================= */
+
+  .reports__grid-item,
+  .reports__grid-item--full,
+  .reports__grid-item--half {
+    width: 100% !important;
+    max-width: none !important;
+    grid-column: 1 / -1 !important;
+    margin: 0 0 14pt 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* =======================================================
+     GENERIC HUD BOX RESET
+     ======================================================= */
+
+  app-hud-box {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 14pt 0 !important;
+    padding: 0 !important;
+
+    background: #ffffff !important;
+    color: #000000 !important;
+
+    border: 1px solid #000000 !important;
+
+    box-shadow: none !important;
+    text-shadow: none !important;
+
+    font-family: "Times New Roman", Times, serif !important;
+
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* =======================================================
+     HUD BOX HEADER
+     ======================================================= */
+
+  app-hud-box .hud-box__header,
+  app-hud-box .hud-box__heading,
+  app-hud-box .hud-box__title,
+  app-hud-box [class*="header"] {
+    background: #ffffff !important;
+    color: #000000 !important;
+
+    border-bottom: 1px solid #000000 !important;
+
+    box-shadow: none !important;
+    text-shadow: none !important;
+
+    font-family: "Times New Roman", Times, serif !important;
+  }
+
+  app-hud-box .hud-box__title {
+    font-size: 14pt !important;
+    font-weight: bold !important;
+    letter-spacing: 0 !important;
+  }
+
+  /* Remove decorative HUD symbols */
+  app-hud-box .hud-box__deco,
+  app-hud-box [class*="deco"] {
+    display: none !important;
+  }
+
+  /* =======================================================
+     REPORT HEADER
+     ======================================================= */
+
+  .report-header {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 14pt !important;
+
+    background: #ffffff !important;
+    color: #000000 !important;
+
+    font-family: "Times New Roman", Times, serif !important;
+  }
+
+  .report-header__meta {
+    width: 100% !important;
+  }
+
+  .report-header__row {
+    display: flex !important;
+    align-items: baseline !important;
+
+    margin: 0 0 8pt 0 !important;
+    padding: 0 !important;
+
+    font-family: "Times New Roman", Times, serif !important;
+  }
+
+  .report-header__label {
+    min-width: 110pt !important;
+
+    color: #000000 !important;
+
+    font-weight: bold !important;
+    font-family: "Times New Roman", Times, serif !important;
+  }
+
+  .report-header__value {
+    color: #000000 !important;
+    font-family: "Times New Roman", Times, serif !important;
+  }
+
+  .report-header__classification {
+    display: inline-block !important;
+
+    padding: 2pt 6pt !important;
+
+    color: #000000 !important;
+    background: #ffffff !important;
+
+    border: 1px solid #000000 !important;
+
+    font-weight: bold !important;
+    font-family: "Times New Roman", Times, serif !important;
+  }
+
+  /* =======================================================
+     PRIVACY NOTICE
+     ======================================================= */
+
+  .privacy-notice {
+    width: 100% !important;
+    margin: 0 0 14pt 0 !important;
+    padding: 10pt !important;
+
+    background: #ffffff !important;
+    color: #000000 !important;
+
+    border: 1px solid #000000 !important;
+
+    font-family: "Times New Roman", Times, serif !important;
+
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .privacy-notice__icon {
+    color: #000000 !important;
+  }
+
+  .privacy-notice__text {
+    color: #000000 !important;
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 10.5pt !important;
+  }
+
+  /* =======================================================
+     SECTION HEADINGS
+     ======================================================= */
+
+  app-hud-box .hud-box__header,
+  app-hud-box h1,
+  app-hud-box h2,
+  app-hud-box h3,
+  app-hud-box h4 {
+    color: #000000 !important;
+    font-family: "Times New Roman", Times, serif !important;
+    text-shadow: none !important;
+  }
+
+  /* =======================================================
+     METRICS
+     ======================================================= */
+
+  .metric-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12pt !important;
+
+    padding: 14pt !important;
+
+    background: #ffffff !important;
+  }
+
+  .metric-row > *,
+  .metric-row span,
+  .metric-row strong,
+  app-metric-display * {
+    color: #000000 !important;
+    background: #ffffff !important;
+    text-shadow: none !important;
+
+    font-family: "Times New Roman", Times, serif !important;
+  }
+
+  .metric-divider {
+    display: none !important;
+  }
+
+  /* =======================================================
+     BAR / FINDING / PROGRESS COMPONENTS
+     ======================================================= */
+
+  app-bar-chart *,
+  app-progress-bar *,
+  app-intelligence-findings *,
+  app-destination-leaderboard * {
+    color: #000000 !important;
+    background: #ffffff !important;
+    border-color: #000000 !important;
+    text-shadow: none !important;
+    font-family: "Times New Roman", Times, serif !important;
+  }
+
+  /* =======================================================
+     REPORT TITLE
+     ======================================================= */
+
+  app-hud-box[title="PROMPTSHIELD SECURITY REPORT"] {
+    border: none !important;
+    border-bottom: 2px solid #000000 !important;
+    margin-bottom: 16pt !important;
+  }
+
+  app-hud-box[title="PROMPTSHIELD SECURITY REPORT"] .hud-box__header {
+    border-bottom: none !important;
+  }
+
+  /* =======================================================
+     PAGE BREAK CONTROL
+     ======================================================= */
+
+  app-hud-box,
+  .privacy-notice {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* =======================================================
+     LINKS
+     ======================================================= */
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  /* =======================================================
+     REMOVE CYBER UI EFFECTS
+     ======================================================= */
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    filter: none !important;
+  }
+
+  /* =======================================================
+     PROFESSIONAL FOOTER
+     ======================================================= */
+
+  .reports::after {
+    content:
+      "PromptShield Security Report | Confidential | Privacy-safe metadata only";
+
+    display: block !important;
+
+    margin-top: 18pt !important;
+    padding-top: 8pt !important;
+
+    border-top: 1px solid #000000 !important;
+
+    color: #000000 !important;
+
+    text-align: center !important;
+
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 9pt !important;
+  }
+}

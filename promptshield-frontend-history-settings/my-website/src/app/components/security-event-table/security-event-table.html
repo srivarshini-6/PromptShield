@@ -1,0 +1,27 @@
+<div class="event-table-wrap">
+  <table class="event-table">
+    <thead>
+      <tr>
+        <th>TIME</th>
+        <th>DESTINATION</th>
+        <th>THREAT TYPE</th>
+        <th>RISK</th>
+        <th>ACTION</th>
+        <th>POLICY</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let event of events">
+        <td class="cell-time">{{ event.time }}</td>
+        <td class="cell-dest">{{ event.destination }}</td>
+        <td>{{ event.threatType }}</td>
+        <td><span [class]="riskClass(event.risk)">{{ event.risk }}</span></td>
+        <td><span [class]="actionClass(event.action)">{{ event.action }}</span></td>
+        <td class="cell-policy">{{ event.policy }}</td>
+      </tr>
+      <tr *ngIf="!events.length">
+        <td colspan="6" class="cell-empty">&gt; NO EVENTS RECORDED</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

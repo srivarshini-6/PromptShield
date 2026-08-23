@@ -1,0 +1,37 @@
+PROMPTSHIELD TEXT CLASSIFIER V2
+========================================================================
+
+Dataset: E:\promptshield-ocr\data\processed\hybrid_text_dataset.csv
+Total cleaned samples: 22794
+Training samples: 15605
+Validation samples: 3315
+Test samples: 3874
+Number of classes: 10
+Vocabulary size: 18990
+Epochs completed: 5
+Normalized train/test overlap: 0
+Exact train/test overlap: 0
+Test loss: 1.643197
+Test accuracy: 0.592927
+Test accuracy percentage: 59.29%
+Sklearn accuracy: 0.592927
+Sklearn accuracy percentage: 59.29%
+
+CLASSIFICATION REPORT
+------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+     API_KEY     1.0000    1.0000    1.0000       993
+     AWS_KEY     0.0000    0.0000    0.0000         0
+BANK_ACCOUNT     0.0000    0.0000    0.0000       471
+ CREDIT_CARD     0.0000    0.0000    0.0000         0
+       EMAIL     0.0000    0.0000    0.0000       966
+    PASSWORD     1.0000    1.0000    1.0000       381
+ PERSONAL_ID     0.3847    1.0000    0.5556       382
+       PHONE     0.5138    0.7823    0.6202       643
+        SAFE     0.0720    1.0000    0.1343        38
+SECRET_TOKEN     0.0000    0.0000    0.0000         0
+
+    accuracy                         0.5929      3874
+   macro avg     0.2970    0.4782    0.3310      3874
+weighted avg     0.4786    0.5929    0.5137      3874

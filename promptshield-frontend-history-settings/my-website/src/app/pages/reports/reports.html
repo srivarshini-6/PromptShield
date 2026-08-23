@@ -1,0 +1,89 @@
+<app-dashboard-shell>
+  <app-system-status-bar section="REPORTS"></app-system-status-bar>
+
+  <div class="reports">
+
+    <div class="reports__header">
+      <h1 class="reports__title">
+        <span class="reports__title-icon">◈</span> SECURITY REPORTS
+      </h1>
+      <p class="reports__subtitle">
+        Generate and export enterprise security event reports
+      </p>
+      <p class="reports__ready"><span class="reports__ready-cursor">&gt;</span> REPORTING SYSTEM READY</p>
+    </div>
+
+    <!-- BOX 1: REPORT CONFIGURATION -->
+    <app-hud-box title="REPORT CONFIGURATION" deco=">>> &#10022;" class="reports__grid-item reports__grid-item--full">
+      <app-report-config (generated)="onReportGenerated($event)"></app-report-config>
+    </app-hud-box>
+
+    <ng-container *ngIf="reportGenerated">
+
+      <!-- BOX 2: REPORT HEADER -->
+      <app-hud-box title="PROMPTSHIELD SECURITY REPORT" deco="" class="reports__grid-item reports__grid-item--full">
+        <div class="report-header">
+          <div class="report-header__meta">
+            <div class="report-header__row">
+              <span class="report-header__label">PERIOD</span>
+              <span class="report-header__value">{{ periodLabel }}</span>
+            </div>
+            <div class="report-header__row">
+              <span class="report-header__label">GENERATED</span>
+              <span class="report-header__value">{{ generatedAt }}</span>
+            </div>
+            <div class="report-header__row">
+              <span class="report-header__label">CLASSIFICATION</span>
+              <span class="report-header__classification">INTERNAL USE ONLY</span>
+            </div>
+          </div>
+          <div class="report-header__actions">
+            <app-retro-button variant="ghost" (pressed)="downloadCsv()">DOWNLOAD CSV</app-retro-button>
+            <app-retro-button variant="ghost" (pressed)="downloadPdf()">DOWNLOAD PDF</app-retro-button>
+          </div>
+        </div>
+      </app-hud-box>
+
+      <!-- PRIVACY-SAFE NOTICE -->
+      <div class="privacy-notice reports__grid-item reports__grid-item--full">
+        <span class="privacy-notice__icon">&#9888;</span>
+        <p class="privacy-notice__text">
+          This report contains privacy-safe metadata only. No raw prompts, credentials, personal data, or
+          sensitive content is included.
+        </p>
+      </div>
+
+      <!-- BOX 3: SECURITY EVENT SUMMARY -->
+      <app-hud-box title="SECURITY EVENT SUMMARY" deco=">>> &#10022;" class="reports__grid-item reports__grid-item--full">
+        <div class="metric-row">
+          <app-metric-display label="TOTAL EVENTS" [value]="summary.totalEvents" color="var(--ps-cyan)"></app-metric-display>
+          <app-metric-display label="THREATS DETECTED" [value]="summary.threatsDetected" color="var(--ps-orange)"></app-metric-display>
+          <app-metric-display label="THREATS BLOCKED" [value]="summary.threatsBlocked" color="var(--ps-red)"></app-metric-display>
+          <app-metric-display label="DATA MASKED" [value]="summary.dataMasked" color="var(--ps-blue)"></app-metric-display>
+          <app-metric-display label="REQUESTS ALLOWED" [value]="summary.requestsAllowed" color="var(--ps-green)"></app-metric-display>
+          <app-metric-display label="AUTOMATION TRIGGERED" [value]="summary.automationTriggered" color="var(--ps-cyan)"></app-metric-display>
+          <app-metric-display label="WARNINGS ISSUED" [value]="summary.warningsIssued" color="var(--ps-yellow)"></app-metric-display>
+        </div>
+        <div class="reports__protection">
+          <app-progress-bar label="PROTECTION RATE" [percent]="summary.protectionRate" variant="protect"></app-progress-bar>
+        </div>
+      </app-hud-box>
+
+      <!-- BOX 4 + 5: RISK LEVEL SUMMARY / POLICY-WISE INCIDENTS -->
+      <app-hud-box title="RISK LEVEL SUMMARY" deco=">>> &#10022;" class="reports__grid-item reports__grid-item--half">
+        <app-bar-chart [items]="riskItems"></app-bar-chart>
+      </app-hud-box>
+
+      <app-hud-box title="POLICY-WISE INCIDENTS" deco=">>> &#10022;" class="reports__grid-item reports__grid-item--half">
+        <app-bar-chart [items]="policyIncidentItems" defaultColor="var(--ps-cyan)"></app-bar-chart>
+      </app-hud-box>
+
+      <!-- BOX 6: KEY INTELLIGENCE FINDINGS -->
+      <app-hud-box title="KEY INTELLIGENCE FINDINGS" deco=">>> &#10022;" class="reports__grid-item reports__grid-item--full">
+        <app-intelligence-findings [findings]="findings"></app-intelligence-findings>
+      </app-hud-box>
+
+    </ng-container>
+
+  </div>
+</app-dashboard-shell>

@@ -1,0 +1,193 @@
+<app-dashboard-shell>
+  <app-system-status-bar section="SETTINGS"></app-system-status-bar>
+
+  <div class="settings">
+
+    <div class="settings__header">
+      <div class="settings__header-text">
+        <h1 class="settings__title">
+          <span class="settings__title-icon">&#9670;</span> SETTINGS
+        </h1>
+        <p class="settings__subtitle">
+          Configure PromptShield monitoring, notifications, privacy, and automation
+        </p>
+        <p class="settings__access">
+          <span class="settings__access-cursor">&gt;</span> SYSTEM CONFIGURATION ACCESS GRANTED
+        </p>
+      </div>
+      <app-status-indicator
+        [label]="saveState === 'unsaved' ? 'UNSAVED CHANGES' : (saveState === 'saving' ? 'SAVING...' : 'ALL SETTINGS SAVED')"
+        [tone]="saveState === 'unsaved' ? 'warn' : (saveState === 'saving' ? 'active' : 'online')"
+      ></app-status-indicator>
+    </div>
+
+    <!-- GENERAL SETTINGS -->
+    <app-hud-box title="GENERAL SETTINGS" deco=">>> &#10022;" class="settings__box">
+      <app-settings-row label="ENABLE MONITORING" description="Activate real-time data loss prevention monitoring">
+        <app-retro-toggle
+          [on]="settings.generalSettings.monitoringEnabled"
+          onLabel="ACTIVE"
+          offLabel="DISABLED"
+          (onChange)="settings.generalSettings.monitoringEnabled = $event; markDirty()"
+        ></app-retro-toggle>
+      </app-settings-row>
+
+      <app-settings-row label="DEFAULT PROTECTION MODE" description="Applied to newly added destinations" [stacked]="true">
+        <app-retro-tabs
+          [options]="protectionModeOptions"
+          [selected]="settings.generalSettings.defaultProtectionMode"
+          (selectedChange)="onProtectionModeChange($event)"
+        ></app-retro-tabs>
+      </app-settings-row>
+    </app-hud-box>
+
+    <!-- NOTIFICATIONS -->
+    <app-hud-box title="NOTIFICATIONS" deco=">>> &#10022;" class="settings__box">
+      <app-settings-row label="ENABLE NOTIFICATIONS" description="Receive real-time security event notifications">
+        <app-retro-toggle
+          [on]="settings.notificationSettings.notificationsEnabled"
+          (onChange)="settings.notificationSettings.notificationsEnabled = $event; markDirty()"
+        ></app-retro-toggle>
+      </app-settings-row>
+
+      <app-settings-row label="HIGH-RISK ALERTS" description="Get notified when HIGH risk events are detected">
+        <app-retro-toggle
+          [on]="settings.notificationSettings.highRiskAlerts"
+          (onChange)="settings.notificationSettings.highRiskAlerts = $event; markDirty()"
+        ></app-retro-toggle>
+      </app-settings-row>
+
+      <app-settings-row label="CRITICAL THREAT ALERTS" description="Immediate notification for CRITICAL severity events">
+        <app-retro-toggle
+          [on]="settings.notificationSettings.criticalThreatAlerts"
+          (onChange)="settings.notificationSettings.criticalThreatAlerts = $event; markDirty()"
+        ></app-retro-toggle>
+      </app-settings-row>
+    </app-hud-box>
+
+    <!-- PRIVACY SETTINGS -->
+    <app-hud-box title="PRIVACY SETTINGS" deco=">>> &#10022;" class="settings__box">
+      <app-settings-row label="AUDIT LOG RETENTION" description="How long to keep privacy-safe audit metadata" [stacked]="true">
+        <app-retro-tabs
+          [options]="retentionOptions"
+          [selected]="settings.privacySettings.auditLogRetention"
+          [row]="true"
+          (selectedChange)="onRetentionChange($event)"
+        ></app-retro-tabs>
+      </app-settings-row>
+
+      <app-settings-row label="PRIVACY-SAFE LOGGING" description="Only store metadata &mdash; never raw content, passwords, or keys">
+        <app-retro-toggle
+          [on]="settings.privacySettings.privacySafeLogging"
+          onLabel="ACTIVE"
+          offLabel="DISABLED"
+          (onChange)="settings.privacySettings.privacySafeLogging = $event; markDirty()"
+        ></app-retro-toggle>
+      </app-settings-row>
+
+      <div class="settings__locked-wrap">
+        <app-locked-setting-panel
+          title="SENSITIVE PAYLOAD STORAGE"
+          statusLabel="DISABLED"
+          description="Storage of raw prompts, passwords, API keys, and personal data is permanently disabled"
+        ></app-locked-setting-panel>
+      </div>
+    </app-hud-box>
+
+    <!-- APPEARANCE -->
+    <app-hud-box title="APPEARANCE" deco=">>> &#10022;" class="settings__box">
+      <app-settings-row label="THEME PREFERENCE" description="Visual theme for the PromptShield console" [stacked]="true">
+        <app-retro-tabs
+          [options]="themeOptions"
+          [selected]="settings.appearanceSettings.themePreference"
+          (selectedChange)="onThemeChange($event)"
+        ></app-retro-tabs>
+      </app-settings-row>
+    </app-hud-box>
+
+    <!-- REPORT SETTINGS -->
+    <app-hud-box title="REPORT SETTINGS" deco=">>> &#10022;" class="settings__box">
+      <div class="settings__two-col">
+        <app-settings-row label="DEFAULT REPORT FORMAT" description="File format when downloading reports" [stacked]="true">
+          <app-retro-tabs
+            [options]="reportFormatOptions"
+            [selected]="settings.reportSettings.defaultReportFormat"
+            (selectedChange)="onReportFormatChange($event)"
+          ></app-retro-tabs>
+        </app-settings-row>
+
+        <app-settings-row label="DEFAULT DATE RANGE" description="Default time window for report generation" [stacked]="true">
+          <app-retro-tabs
+            [options]="dateRangeOptions"
+            [selected]="settings.reportSettings.defaultDateRange"
+            (selectedChange)="onDateRangeChange($event)"
+          ></app-retro-tabs>
+        </app-settings-row>
+      </div>
+    </app-hud-box>
+
+    <!-- AUTOMATION SETTINGS -->
+    <app-hud-box title="AUTOMATION SETTINGS (viaSocket)" deco=">>> &#10022;" class="settings__box settings__box--wide">
+      <div class="automation-status">
+        <app-status-indicator [label]="isConnected ? 'viaSocket: CONNECTED' : 'viaSocket: OFFLINE'" [tone]="isConnected ? 'online' : 'offline'"></app-status-indicator>
+        <span class="automation-status__note">&gt; WEBHOOK URL CONFIGURED VIA ENVIRONMENT VARIABLE</span>
+
+      </div>
+
+      <app-settings-row label="ENABLE viaSocket AUTOMATION" description="Trigger automated security responses for high-risk events">
+        <app-retro-toggle
+          [on]="settings.automationSettings.viaSocketAutomation"
+          onLabel="ARMED"
+          offLabel="OFFLINE"
+          (onChange)="settings.automationSettings.viaSocketAutomation = $event; markDirty()"
+        ></app-retro-toggle>
+      </app-settings-row>
+
+      <app-settings-row label="RISK THRESHOLD FOR AUTOMATION" description="Minimum risk level to trigger viaSocket webhook" [stacked]="true">
+        <app-retro-tabs
+          [options]="riskThresholdOptions"
+          [selected]="settings.automationSettings.automationRiskThreshold"
+          [row]="true"
+          (selectedChange)="onRiskThresholdChange($event)"
+        ></app-retro-tabs>
+      </app-settings-row>
+
+      <div class="settings__subsection">
+        <span class="settings__subsection-title">AUTOMATION WORKFLOW &gt;&gt;&gt; &#10022;</span>
+        <app-automation-workflow
+          [steps]="automationSteps"
+          [statusLabel]="settings.automationSettings.viaSocketAutomation ? 'AUTOMATION PIPELINE ARMED' : 'AUTOMATION PIPELINE OFFLINE'"
+        ></app-automation-workflow>
+      </div>
+
+      <app-privacy-guarantee></app-privacy-guarantee>
+    </app-hud-box>
+
+    <!-- SAVE / RESET -->
+    <div class="settings__save-panel">
+      <div class="settings__save-status">
+        <span class="settings__save-label">SYSTEM CONFIGURATION</span>
+        <app-status-indicator
+          *ngIf="saveState !== 'saving'"
+          [label]="saveState === 'unsaved' ? 'UNSAVED CHANGES' : 'ALL SETTINGS SAVED'"
+          [tone]="saveState === 'unsaved' ? 'warn' : 'online'"
+        ></app-status-indicator>
+        <div class="settings__save-lines" *ngIf="saveState === 'saving'">
+          <p *ngFor="let line of savingLines">{{ line }}</p>
+        </div>
+      </div>
+      <div class="settings__save-actions">
+        <app-retro-button variant="primary" (pressed)="saveSettings()">SAVE SETTINGS</app-retro-button>
+        <app-retro-button variant="ghost" (pressed)="openResetModal()">RESET TO DEFAULT</app-retro-button>
+      </div>
+    </div>
+
+  </div>
+
+  <app-reset-settings-modal
+    *ngIf="showResetModal"
+    (cancel)="cancelReset()"
+    (confirm)="confirmReset()"
+  ></app-reset-settings-modal>
+
+</app-dashboard-shell>

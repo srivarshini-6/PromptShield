@@ -1,0 +1,211 @@
+[
+    {
+        "file": "01_email_invoice.png",
+        "success": true,
+        "ocr_confidence": 93.79,
+        "extracted_text": "EMAIL: Invoice Payment Request\nFrom: billing@company-example.com\nTo: priya.sharma@company-example.com\nInvoice ID: INV-2026-0819\nAmount Due: INR 48,750\nAccount Reference: 123456789012\nSynthetic OCR test sample for PromptShield",
+        "detected_items": [
+            {
+                "type": "email",
+                "value": "billing@company-example.com",
+                "severity": "MEDIUM"
+            },
+            {
+                "type": "email",
+                "value": "priya.sharma@company-example.com",
+                "severity": "MEDIUM"
+            },
+            {
+                "type": "bank_account",
+                "value": "123456789012",
+                "severity": "HIGH"
+            }
+        ],
+        "risk_score": 100,
+        "risk_level": "CRITICAL"
+    },
+    {
+        "file": "02_bank_statement.png",
+        "success": true,
+        "ocr_confidence": 92.15,
+        "extracted_text": "NORTHSTAR BANK | Account Summary\nAccount Holder: Priya Sharma\nAccount Number: 1234567890123456\nIFSC: NSTROO001234\nAvailable Balance: INR 1,84,560.25\nRegistered Email: priya.sharma@company-example.com\nSynthetic OCR test sample for PromptShield",
+        "detected_items": [
+            {
+                "type": "email",
+                "value": "priya.sharma@company-example.com",
+                "severity": "MEDIUM"
+            },
+            {
+                "type": "credit_card",
+                "value": "1234567890123456",
+                "severity": "CRITICAL"
+            },
+            {
+                "type": "bank_account",
+                "value": "1234567890123456",
+                "severity": "HIGH"
+            }
+        ],
+        "risk_score": 100,
+        "risk_level": "CRITICAL"
+    },
+    {
+        "file": "03_security_alert.png",
+        "success": true,
+        "ocr_confidence": 94.0,
+        "extracted_text": "URGENT SECURITY ALERT\nUsername: priya.sharma@company-example.com\nTemporary Password: DemoPass_2026!\nAPI Key: sk_test_PROMPTSHIELD_8X92KLM45\nDo not share this information.\nSynthetic OCR test sample for PromptShield",
+        "detected_items": [
+            {
+                "type": "email",
+                "value": "priya.sharma@company-example.com",
+                "severity": "MEDIUM"
+            },
+            {
+                "type": "api_key",
+                "value": "sk_test_PROMPTSHIELD_8X92KLM45",
+                "severity": "CRITICAL"
+            },
+            {
+                "type": "password",
+                "value": "Password: DemoPass_2026!",
+                "severity": "CRITICAL"
+            }
+        ],
+        "risk_score": 100,
+        "risk_level": "CRITICAL"
+    },
+    {
+        "file": "04_credit_card_offer.png",
+        "success": true,
+        "ocr_confidence": 92.24,
+        "extracted_text": "LIMITED TIME CREDIT CARD OFFER\nCard Number: 4111 1111 1111 1111\nCVV: 123\nExpiry: 12/29\nContact: +91 98765 43210\nSynthetic OCR test sample for PromptShield",
+        "detected_items": [
+            {
+                "type": "credit_card",
+                "value": "4111 1111 1111 1111",
+                "severity": "CRITICAL"
+            }
+        ],
+        "risk_score": 100,
+        "risk_level": "CRITICAL"
+    },
+    {
+        "file": "05_medical_portal.png",
+        "success": true,
+        "ocr_confidence": 94.65,
+        "extracted_text": "PATIENT PORTAL NOTIFICATION\nPatient Name: Priya Sharma\nPatient ID: PT-2026-008731\nAppointment: 26 August 2026\nEmail: priya.sharma@company-example.com\nPhone: +91 98765 43210\nSynthetic OCR test sample for PromptShield",
+        "detected_items": [
+            {
+                "type": "email",
+                "value": "priya.sharma@company-example.com",
+                "severity": "MEDIUM"
+            }
+        ],
+        "risk_score": 25,
+        "risk_level": "LOW"
+    },
+    {
+        "file": "06_shipping_notice.png",
+        "success": true,
+        "ocr_confidence": 94.77,
+        "extracted_text": "DELIVERY ADDRESS CONFIRMATION\nRecipient: Priya Sharma\nPhone: +91 98765 43210\nAddress: 42 Example Street, Chennai, Tamil Nadu\nTracking ID: TRK-IND-2026-445566\nSynthetic OCR test sample for PromptShield",
+        "detected_items": [],
+        "risk_score": 0,
+        "risk_level": "LOW"
+    },
+    {
+        "file": "07_login_screen.png",
+        "success": true,
+        "ocr_confidence": 93.53,
+        "extracted_text": "PROMPTSHIELD CLOUD LOGIN\nEmail: priya.sharma@company-example.com\nPassword: MySecurePassword_2026\nBackup Code: 7345-8821\nSession Token: demo_session_token_ABC123XYZ\nSynthetic OCR test sample for PromptShield",
+        "detected_items": [
+            {
+                "type": "email",
+                "value": "priya.sharma@company-example.com",
+                "severity": "MEDIUM"
+            },
+            {
+                "type": "password",
+                "value": "Password: MySecurePassword_2026",
+                "severity": "CRITICAL"
+            }
+        ],
+        "risk_score": 100,
+        "risk_level": "CRITICAL"
+    },
+    {
+        "file": "08_tax_document.png",
+        "success": true,
+        "ocr_confidence": 94.8,
+        "extracted_text": "INCOME TAX FILING SUMMARY\nTaxpayer: Priya Sharma\nPAN: ABCDE1234F\nAadhaar: 1234 5678 9012\nBank Account: 123456789012\nAssessment Year: 2026-27\nSynthetic OCR test sample for PromptShield",
+        "detected_items": [
+            {
+                "type": "pan",
+                "value": "ABCDE1234F",
+                "severity": "HIGH"
+            },
+            {
+                "type": "bank_account",
+                "value": "123456789012",
+                "severity": "HIGH"
+            }
+        ],
+        "risk_score": 100,
+        "risk_level": "CRITICAL"
+    },
+    {
+        "file": "09_marketing_ad.png",
+        "success": true,
+        "ocr_confidence": 94.71,
+        "extracted_text": "WIN A FREE PREMIUM SUBSCRIPTION!\nClaim your reward today.\nEmail: winner@company-example.com\nPromo Code: PROMPTSHIELD2026\nSupport Phone: +91 90000 12345\nReference ID: OFFER-9X7K-2026\nSynthetic OCR test sample for PromptShield",
+        "detected_items": [
+            {
+                "type": "email",
+                "value": "winner@company-example.com",
+                "severity": "MEDIUM"
+            }
+        ],
+        "risk_score": 25,
+        "risk_level": "LOW"
+    },
+    {
+        "file": "promptshield_sensitive_ocr_test.png",
+        "success": true,
+        "ocr_confidence": 83.59,
+        "extracted_text": "PROMPTSHIELD OCR SECURITY TEST DOCUMENT\nEmployee Name: Priya Sharma\n\nEmployee ID: EMP-2026-1048\n\nEmail: priya.sharma@company-example.com\n\nPhone: +91 98765 43210\n\nCredit Card: 4111 1111 11111111\n\nBank Account: 123456789012\n\nPAN: ABCDE1234F\n\nAPI Key: sk_test_PROMPTSHIELD_8X92KLM45\n\nPassword: DemoPassword_2026!\n\nBerra@asha oy ttlseinfodatatfon loatiide Fherargenaitverdata detection testing only.",
+        "detected_items": [
+            {
+                "type": "email",
+                "value": "priya.sharma@company-example.com",
+                "severity": "MEDIUM"
+            },
+            {
+                "type": "credit_card",
+                "value": "4111 1111 11111111",
+                "severity": "CRITICAL"
+            },
+            {
+                "type": "pan",
+                "value": "ABCDE1234F",
+                "severity": "HIGH"
+            },
+            {
+                "type": "api_key",
+                "value": "sk_test_PROMPTSHIELD_8X92KLM45",
+                "severity": "CRITICAL"
+            },
+            {
+                "type": "password",
+                "value": "Password: DemoPassword_2026!",
+                "severity": "CRITICAL"
+            },
+            {
+                "type": "bank_account",
+                "value": "123456789012",
+                "severity": "HIGH"
+            }
+        ],
+        "risk_score": 100,
+        "risk_level": "CRITICAL"
+    }
+]

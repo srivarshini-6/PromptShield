@@ -1,0 +1,29 @@
+<div class="webhook-table-wrap">
+  <table class="webhook-table">
+    <thead>
+      <tr>
+        <th>WEBHOOK ID</th>
+        <th>TIME</th>
+        <th>THREAT</th>
+        <th>SCORE</th>
+        <th>ACTION</th>
+        <th>DESTINATION</th>
+        <th>WEBHOOK STATUS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let event of events">
+        <td class="cell-id">{{ event.webhookId }}</td>
+        <td class="cell-time">{{ event.time }}</td>
+        <td>{{ event.threat }}</td>
+        <td><span [class]="scoreClass(event.score)">{{ event.score }}</span></td>
+        <td><span [class]="actionClass(event.action)">{{ event.action }}</span></td>
+        <td class="cell-dest">{{ event.destination }}</td>
+        <td><span [class]="statusClass(event.status)">{{ event.status }}</span></td>
+      </tr>
+      <tr *ngIf="!events.length">
+        <td colspan="7" class="cell-empty">&gt; NO WEBHOOK EVENTS LOGGED</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

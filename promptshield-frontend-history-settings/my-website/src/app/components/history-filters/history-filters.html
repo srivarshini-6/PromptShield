@@ -1,0 +1,46 @@
+<div class="event-filters">
+  <div class="event-filters__group">
+    <span class="event-filters__label">RISK</span>
+    <app-retro-tabs
+      [options]="riskOptions"
+      [selected]="filters.risk"
+      [row]="true"
+      (selectedChange)="update('risk', $any($event))"
+    ></app-retro-tabs>
+  </div>
+
+  <div class="event-filters__group">
+    <span class="event-filters__label">ACTION</span>
+    <app-retro-tabs
+      [options]="actionOptions"
+      [selected]="filters.action"
+      [row]="true"
+      (selectedChange)="update('action', $any($event))"
+    ></app-retro-tabs>
+  </div>
+
+  <div class="event-filters__group">
+    <span class="event-filters__label">THREAT TYPE</span>
+    <app-retro-tabs
+      [options]="threatOptions"
+      [selected]="filters.threat"
+      [row]="true"
+      (selectedChange)="update('threat', $any($event))"
+    ></app-retro-tabs>
+  </div>
+
+  <div class="event-filters__group">
+    <span class="event-filters__label">DESTINATION TYPE</span>
+    <app-retro-tabs
+      [options]="destinationOptions"
+      [selected]="filters.destination"
+      [row]="true"
+      (selectedChange)="update('destination', $any($event))"
+    ></app-retro-tabs>
+  </div>
+
+  <div class="event-filters__footer">
+    <app-retro-button variant="ghost" (pressed)="reset.emit()">RESET</app-retro-button>
+    <span class="event-filters__count">{{ matchCount }} EVENTS</span>
+  </div>
+</div>

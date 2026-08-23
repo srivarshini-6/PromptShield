@@ -1,0 +1,110 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+@font-face {
+  font-family: 'Topaz';
+  src: url('/Topaz_a1200_v1.0.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  /* ============ PROMPTSHIELD RETRO THEME ============ */
+  --ps-bg: #000000;
+  --ps-bg-panel: #05090d;
+  --ps-bg-panel-alt: #09131e;
+
+  --ps-white: #ffffff;
+  --ps-dim: rgba(255, 255, 255, 0.55);
+  --ps-faint: rgba(255, 255, 255, 0.28);
+
+  --ps-cyan: #00e5ff;
+  --ps-blue: #00a0ff;
+  --ps-blue-dim: rgba(0, 195, 255, 0.5);
+  --ps-glow: rgba(0, 195, 255, 0.55);
+
+  --ps-red: #ff3b4e;
+  --ps-orange: #ff9d2e;
+  --ps-yellow: #ffd83d;
+  --ps-green: #33ff8c;
+
+  --ps-font-head: 'Press Start 2P', monospace;
+  --ps-font-mono: 'Topaz', 'VT323', 'Courier New', monospace;
+
+  --ps-radius: 6px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--ps-bg);
+  color: var(--ps-white);
+  font-family: var(--ps-font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(0, 195, 255, 0.35);
+  color: #fff;
+}
+
+/* Thin retro scrollbars to keep the arcade feel */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 195, 255, 0.35);
+  border: 1px solid rgba(0, 195, 255, 0.6);
+}
+
+/* Subtle full-page scanline overlay, used by app-scoped background layers */
+.ps-scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+.ps-grid-bg {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(0, 195, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 195, 255, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 80%);
+}
+
+@keyframes ps-blink {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.ps-cursor {
+  display: inline-block;
+  width: 0.55em;
+  background: var(--ps-cyan);
+  animation: ps-blink 1s steps(1) infinite;
+}
