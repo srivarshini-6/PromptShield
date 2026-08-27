@@ -17,7 +17,7 @@ app = FastAPI(
 )
 
 
-# Allow the React frontend to communicate with this backend
+# Allow the React frontend to communicate with backend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
